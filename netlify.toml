@@ -1,6 +1,34 @@
 [build]
   publish = "."
 
+# Old addresses still printed inside PDFs in circulation ("Click here for the most
+# recent version" links, links between teaching notes). They send readers to the
+# current file instead of a "Page not found" error.
+[[redirects]]
+  from = "/JMP/Flippers__JMP.pdf"
+  to = "/papers/Flippers.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/JMP/Migration.pdf"
+  to = "/papers/Migration.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/research/Homeownership.pdf"
+  to = "/papers/Homeownership.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/microprelim.pdf"
+  to = "/teaching/micro/microprelims.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/midterms3.pdf"
+  to = "/teaching/micro/R18.pdf"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

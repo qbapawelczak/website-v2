@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakub M. Pawelczak</title>
+    <script>document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');</script>
 
     <meta name="description" content="Jakub M. Pawelczak — Assistant Professor of Economics at Universidad del Pacífico. Research in macroeconomics, housing, intermediation, and spatial economics.">
+    <meta name="theme-color" content="#f8f6f1">
+    <link rel="canonical" href="https://www.jakubpawelczak.com/">
     <meta property="og:title" content="Jakub M. Pawelczak">
     <meta property="og:description" content="Assistant Professor of Economics at Universidad del Pacífico. Research in macroeconomics, housing, intermediation, and spatial economics.">
-    <meta property="og:image" content="assets/figures/me.JPG">
-    <meta property="og:url" content="https://www.jakubpawelczak.com">
+    <meta property="og:image" content="https://www.jakubpawelczak.com/assets/figures/og.jpg">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="393">
+    <meta property="og:image:alt" content="Portrait of Jakub M. Pawelczak">
+    <meta property="og:url" content="https://www.jakubpawelczak.com/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -37,7 +43,7 @@
                 <a href="https://cla.umn.edu/economics" target="_blank" rel="noopener">University of Minnesota</a>.
             </p>
             <p class="contact">
-                <a href="mailto:jm.pawelczak@up.edu.pe">jm.pawelczak@up.edu.pe</a>
+                <a href="mailto:jm.pawelczak@up.edu.pe">jm.pawelczak@<wbr>up.edu.pe</a>
             </p>
 
             <nav class="nav">
@@ -48,20 +54,110 @@
         </div>
 
         <div class="hero-photo">
-            <img src="assets/figures/me.JPG" alt="Portrait of Jakub M. Pawelczak">
+            <img src="assets/figures/me-600.jpg" alt="Portrait of Jakub M. Pawelczak" width="600" height="720">
         </div>
     </header>
 
 
-    <!-- ======= RESEARCH ======= -->
+    <!-- ======= RESEARCH =======
+         To add a paper: copy one <article class="paper"> block, give it a new id
+         (e.g. id="new-paper"), and edit it. The "Abstract" button opens the abstract
+         right below it; no other setup needed. -->
     <section id="research" class="research">
         <h2 class="section-heading">Research</h2>
 
-        <!-- Paper 1 -->
-        <article class="paper">
+        <!-- Taste Shocks -->
+        <article class="paper" id="taste-shocks">
             <div class="paper-thumb">
-                <a href="papers/Flippers.pdf" target="_blank" rel="noopener">
-                    <img src="assets/figures/papers/flippers.png" alt="Flipped transactions in Ireland, 2012–2021">
+                <a href="papers/TasteShocks.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="assets/figures/papers/tasteshocks.png" width="1130" height="960"
+                         alt="Debt and spread moments of the sovereign default model as the taste-shock scales vary">
+                </a>
+            </div>
+            <div class="paper-body">
+                <h3 class="paper-title">
+                    <a href="papers/TasteShocks.pdf" target="_blank" rel="noopener">
+                        More than a Numerical Device: Taste Shocks in Sovereign Default Models
+                    </a>
+                </h3>
+                <p class="paper-authors">with <a href="https://mbarbosaalves.github.io/" target="_blank" rel="noopener">Maurício Barbosa-Alves</a> and <a href="https://www.diegodesousarodrigues.com/" target="_blank" rel="noopener">Diego Rodrigues</a></p>
+                <div class="paper-links">
+                    <a class="paper-btn" href="papers/TasteShocks.pdf" target="_blank" rel="noopener">Paper</a>
+                    <button type="button" class="paper-btn abs-toggle" aria-expanded="false">Abstract</button>
+                </div>
+                <div class="paper-abstract">
+                    <div class="abs-inner">
+                        <p>
+                            Quantitative models of long-term sovereign debt are increasingly solved with taste
+                            shocks to aid convergence. Using the model of Chatterjee and Eyigungor (2012), we show
+                            these shocks are more than a numerical device. They distort incentives, smooth the value
+                            function’s kinks and, at given prices, make it less concave than its payoffs. The
+                            borrowing shock adds a reward for dispersion to the value of repaying, and its location
+                            shifts the default costs. The shocks affect moments, short-horizon paths of debt and
+                            default, and policy answers. Across economies recalibrated to the same targets, a
+                            tenfold larger default scale raises the welfare gain from halving maturity by about a
+                            third. The smallest convergent scale depends on grid and algorithm. Scales do not travel
+                            across models. Ours raise the default rate of Arellano (2008), solvable without taste
+                            shocks, from 3.1% to 14.1%. Scales should be chosen, reported and disciplined like any
+                            other parameter.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Homeownership -->
+        <article class="paper" id="homeownership">
+            <div class="paper-thumb">
+                <a href="papers/Homeownership.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="assets/figures/papers/homeownership.png" width="1230" height="584"
+                         alt="Welfare effect of removing rental-rate risk, by consumption quintile and by permanent rent type">
+                </a>
+            </div>
+            <div class="paper-body">
+                <h3 class="paper-title">
+                    <a href="papers/Homeownership.pdf" target="_blank" rel="noopener">
+                        Homeownership as Rental-Rate Risk Insurance
+                    </a>
+                </h3>
+                <p class="paper-authors">with <a href="https://www.hasancetin.net/" target="_blank" rel="noopener">Hasan Cetin</a></p>
+                <div class="paper-links">
+                    <a class="paper-btn" href="papers/Homeownership.pdf" target="_blank" rel="noopener">Paper</a>
+                    <button type="button" class="paper-btn abs-toggle" aria-expanded="false">Abstract</button>
+                </div>
+                <div class="paper-abstract">
+                    <div class="abs-inner">
+                        <p>
+                            Homeownership can insure households against rental-rate risk: buying fixes the price of
+                            housing services that renters repeatedly face. But rental risk also creates valuable
+                            rental positions: a renter with a favorable rent draw gives up that claim by moving or
+                            buying. We ask which force dominates: the insurance value of owning or the lock-in value
+                            of a favorable rental draw. To measure rental-rate risk, we combine PSID data with long
+                            external rent indexes, overcoming a short panel’s inability to distinguish persistent
+                            rent shocks from permanent heterogeneity. We find three distinct components: a highly
+                            persistent market component, persistent unit-specific risk within a tenancy, and
+                            substantial re-draw risk when households enter a new tenancy. We estimate a life-cycle
+                            model of tenure choice and find that removing rental-rate risk raises homeownership by
+                            3.29&nbsp;pp. Rental-rate risk raises ownership through insurance but lowers it through
+                            lock-in to favorable rent draws; the insurance channel raises ownership by 0.36&nbsp;pp,
+                            but lock-in dominates. Renters with unfavorable rent draws buy at nearly twice the rate
+                            of renters with favorable draws, and the welfare effects of rental risk are strongly
+                            redistributive, with losses concentrated among poorer households. A policy that protects
+                            renters from losing favorable rent draws when they move releases cheap-rent lock-in and
+                            raises homeownership, making tenant protection and homeownership complementary forms of
+                            insurance against rental-rate risk.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Flippers -->
+        <article class="paper" id="flippers">
+            <div class="paper-thumb">
+                <a href="papers/Flippers.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="assets/figures/papers/flippers.png" width="1000" height="666" loading="lazy" decoding="async"
+                         alt="Effective discount rate σ(δ) as a function of δ, across regions S, I and B">
                 </a>
             </div>
             <div class="paper-body">
@@ -71,37 +167,41 @@
                     </a>
                 </h3>
                 <p class="paper-authors">Jakub M. Pawelczak</p>
-                <p class="paper-links">
-                    <a href="papers/Flippers.pdf" target="_blank" rel="noopener">Paper</a>
-                    <span class="sep">·</span>
-                    <a href="https://github.com/qbapawelczak/FLIPPERS" target="_blank" rel="noopener">Code</a>
-                </p>
-                <p class="paper-abstract">
-                    <span class="abs-label">Abstract.</span>
-                    How does intermediation in the housing market affect an economy's house price distribution,
-                    trade volume, and welfare? I study <em>flipping houses</em> — the fast buying and reselling of
-                    houses, which has become more prevalent in recent years. While more flipping increases market
-                    thickness, it also involves intermediaries holding housing assets instead of households. To
-                    answer which effect dominates for welfare, I develop a decentralized trade model with
-                    intermediaries featuring two-sided heterogeneity in inventory and housing asset valuation,
-                    where households trade houses with each other or with flippers. Search is random, information
-                    is asymmetric, and household valuations evolve stochastically. Using a universe of
-                    administrative transaction data from Ireland, I document a steady increase in house prices,
-                    trade volume, and flipped transactions between 2012 and 2022 — in particular, the number of
-                    flipped transactions doubled. Through a calibrated model, an increase in the mass of flippers
-                    leads to a 1.5% decrease in average house prices, implying the increase in house prices in the
-                    data was not caused by flippers but by the decrease in mortgage rates. Household welfare falls
-                    on average by 0.2%, chiefly by decreasing the steady-state fraction of households owning a
-                    home; on the positive side, misallocation of housing due to search frictions decreases.
-                </p>
+                <div class="paper-links">
+                    <a class="paper-btn" href="papers/Flippers.pdf" target="_blank" rel="noopener">Paper</a>
+                    <a class="paper-btn" href="https://github.com/qbapawelczak/FLIPPERS" target="_blank" rel="noopener">Code</a>
+                    <button type="button" class="paper-btn abs-toggle" aria-expanded="false">Abstract</button>
+                </div>
+                <div class="paper-abstract">
+                    <div class="abs-inner">
+                        <p>
+                            How does intermediation in the housing market affect an economy's house price distribution,
+                            trade volume, and welfare? I study <em>flipping houses</em> — the fast buying and reselling of
+                            houses, which has become more prevalent in recent years. While more flipping increases market
+                            thickness, it also involves intermediaries holding housing assets instead of households. To
+                            answer which effect dominates for welfare, I develop a decentralized trade model with
+                            intermediaries featuring two-sided heterogeneity in inventory and housing asset valuation,
+                            where households trade houses with each other or with flippers. Search is random, information
+                            is asymmetric, and household valuations evolve stochastically. Using a universe of
+                            administrative transaction data from Ireland, I document a steady increase in house prices,
+                            trade volume, and flipped transactions between 2012 and 2022 — in particular, the number of
+                            flipped transactions doubled. Through a calibrated model, an increase in the mass of flippers
+                            leads to a 1.5% decrease in average house prices, implying the increase in house prices in the
+                            data was not caused by flippers but by the decrease in mortgage rates. Household welfare falls
+                            on average by 0.2%, chiefly by decreasing the steady-state fraction of households owning a
+                            home; on the positive side, misallocation of housing due to search frictions decreases.
+                        </p>
+                    </div>
+                </div>
             </div>
         </article>
 
-        <!-- Paper 2 -->
-        <article class="paper">
+        <!-- Family 500+ -->
+        <article class="paper" id="family-500">
             <div class="paper-thumb">
-                <a href="papers/Family500.pdf" target="_blank" rel="noopener">
-                    <img src="assets/figures/papers/family500.png" alt="Figure for Evaluating Universal Government Programs">
+                <a href="papers/Family500.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="assets/figures/papers/family500.png" width="1810" height="1084" loading="lazy" decoding="async"
+                         alt="Table: estimated changes in flows into and out of the labor force after the reform, for women with two or more children and for childless women">
                 </a>
             </div>
             <div class="paper-body">
@@ -112,71 +212,40 @@
                 </h3>
                 <p class="paper-subtitle">An Application to Child Benefits and Female Labor Supply in Poland</p>
                 <p class="paper-authors">with <a href="https://www.filippremik.com/" target="_blank" rel="noopener">Filip Premik</a></p>
-                <p class="paper-links">
-                    <a href="papers/Family500.pdf" target="_blank" rel="noopener">Paper</a>
-                </p>
-                <p class="paper-abstract">
-                    <span class="abs-label">Abstract.</span>
-                    This paper develops a structural approach to evaluating universal government programs where
-                    the lack of appropriate control groups limits the usability of traditional evaluation methods.
-                    We ground the analysis in a dynamic discrete choice model of women's labor force participation
-                    and search decisions in the presence of child benefits. The structural model generates
-                    conditional choice probabilities — the same objects that the Generalized Random Forest
-                    estimates non-parametrically from the data, conditioning on 379 observed state variables.
-                    This approach combines the causal interpretability of structural models with the flexibility
-                    of machine learning methods. We apply the framework to evaluate the effects of Poland's Family
-                    500+ child benefit program on female labor supply. A structural model calibrated to the
-                    micro-data generates quantitative predictions — including policy experiments under alternative
-                    benefit designs and a welfare analysis — that validate the non-parametric estimates. The
-                    program reduced female labor force participation by 2–3 percentage points among eligible
-                    women, primarily through discouragement of labor force entry. Forward-looking behavior
-                    amplifies the effect fivefold relative to a myopic response, and the entry ATT exhibits
-                    strong diminishing returns to benefit generosity.
-                </p>
+                <div class="paper-links">
+                    <a class="paper-btn" href="papers/Family500.pdf" target="_blank" rel="noopener">Paper</a>
+                    <button type="button" class="paper-btn abs-toggle" aria-expanded="false">Abstract</button>
+                </div>
+                <div class="paper-abstract">
+                    <div class="abs-inner">
+                        <p>
+                            This paper develops a structural approach to evaluating universal government programs where
+                            the lack of appropriate control groups limits the usability of traditional evaluation methods.
+                            We ground the analysis in a dynamic discrete choice model of women's labor force participation
+                            and search decisions in the presence of child benefits. The structural model generates
+                            conditional choice probabilities — the same objects that the Generalized Random Forest
+                            estimates non-parametrically from the data, conditioning on 379 observed state variables.
+                            This approach combines the causal interpretability of structural models with the flexibility
+                            of machine learning methods. We apply the framework to evaluate the effects of Poland's Family
+                            500+ child benefit program on female labor supply. A structural model calibrated to the
+                            micro-data generates quantitative predictions — including policy experiments under alternative
+                            benefit designs and a welfare analysis — that validate the non-parametric estimates. The
+                            program reduced female labor force participation by 2–3 percentage points among eligible
+                            women, primarily through discouragement of labor force entry. Forward-looking behavior
+                            amplifies the effect fivefold relative to a myopic response, and the entry ATT exhibits
+                            strong diminishing returns to benefit generosity.
+                        </p>
+                    </div>
+                </div>
             </div>
         </article>
 
-        <!-- Paper 3 -->
-        <article class="paper">
+        <!-- Migration -->
+        <article class="paper" id="migration">
             <div class="paper-thumb">
-                <a href="papers/Homeownership.pdf" target="_blank" rel="noopener">
-                    <img src="assets/figures/papers/homeownership.png" alt="Figure for Homeownership as Rental Risk Insurance">
-                </a>
-            </div>
-            <div class="paper-body">
-                <h3 class="paper-title">
-                    <a href="papers/Homeownership.pdf" target="_blank" rel="noopener">
-                        Homeownership as Rental Risk Insurance
-                    </a>
-                </h3>
-                <p class="paper-authors">with <a href="https://www.hasancetin.net/" target="_blank" rel="noopener">Hasan Cetin</a></p>
-                <p class="paper-links">
-                    <a href="papers/Homeownership.pdf" target="_blank" rel="noopener">Paper</a>
-                </p>
-                <p class="paper-abstract">
-                    <span class="abs-label">Abstract.</span>
-                    Why do households choose to own rather than rent, even when ownership requires large upfront
-                    costs and long-term commitments? This paper proposes that homeownership serves as insurance
-                    against rental-price risk. Using panel data we document that rental risk rises with age. To
-                    quantify the implications of this risk, we develop a life-cycle model in which heterogeneous
-                    households choose between renting and owning under income, rent, and house price shocks,
-                    subject to borrowing constraints, moving costs, and bequest motives. Because of rental risk,
-                    the homeownership rate falls by 0.5 percentage points — indicating that the desire to
-                    self-insure against uninsurable rent shocks accounts for a significant share of observed
-                    ownership. The mechanism operates primarily through the extensive margin: higher rental
-                    volatility encourages transitions into ownership, especially for middle-aged households near
-                    the down-payment threshold. These findings highlight a previously underappreciated motive for
-                    homeownership and suggest that volatility in rental markets can have first-order effects on
-                    tenure decisions and welfare.
-                </p>
-            </div>
-        </article>
-
-        <!-- Paper 4 -->
-        <article class="paper">
-            <div class="paper-thumb">
-                <a href="papers/Migration.pdf" target="_blank" rel="noopener">
-                    <img src="assets/figures/papers/migration.png" alt="Figure for Migration Policy in a Spatial Equilibrium Model">
+                <a href="papers/Migration.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="assets/figures/papers/migration.png" width="1184" height="330" loading="lazy" decoding="async"
+                         alt="Table: moving to the efficient allocation raises utility by 0.1% and housing consumption by 2.63%, and lowers output and goods consumption by 1.24%">
                 </a>
             </div>
             <div class="paper-body">
@@ -186,24 +255,28 @@
                     </a>
                 </h3>
                 <p class="paper-authors">with Sean Bassler</p>
-                <p class="paper-links">
-                    <a href="papers/Migration.pdf" target="_blank" rel="noopener">Paper</a>
-                </p>
-                <p class="paper-abstract">
-                    <span class="abs-label">Abstract.</span>
-                    Should we tax or subsidize migration to more productive but overcrowded cities? This paper
-                    investigates the efficiency of the Rosen–Roback model in a spatial equilibrium context with
-                    inelastic housing supply and a significant externality in housing markets. As workers move to
-                    the most productive cities to capitalize on higher wages, they inadvertently raise housing
-                    prices, imposing congestion costs on all residents. This negative externality leads to an
-                    inefficient allocation of labor, with too many workers concentrated in high-productivity,
-                    high-cost areas. We explore the optimal policy response and find that taxing labor in these
-                    congested cities and redistributing workers can improve overall welfare — the optimal labor
-                    tax increases welfare by 0.1%. Our calibrated model shows that correcting the externality
-                    raises housing consumption by 2.6% while reducing goods consumption and output by 1.2%,
-                    emphasizing the trade-offs between migration-driven economic gains and the cost of higher
-                    housing prices.
-                </p>
+                <div class="paper-links">
+                    <a class="paper-btn" href="papers/Migration.pdf" target="_blank" rel="noopener">Paper</a>
+                    <button type="button" class="paper-btn abs-toggle" aria-expanded="false">Abstract</button>
+                </div>
+                <div class="paper-abstract">
+                    <div class="abs-inner">
+                        <p>
+                            Should we tax or subsidize migration to more productive but overcrowded cities? This paper
+                            investigates the efficiency of the Rosen–Roback model in a spatial equilibrium context with
+                            inelastic housing supply and a significant externality in housing markets. As workers move to
+                            the most productive cities to capitalize on higher wages, they inadvertently raise housing
+                            prices, imposing congestion costs on all residents. This negative externality leads to an
+                            inefficient allocation of labor, with too many workers concentrated in high-productivity,
+                            high-cost areas. We explore the optimal policy response and find that taxing labor in these
+                            congested cities and redistributing workers can improve overall welfare — the optimal labor
+                            tax increases welfare by 0.1%. Our calibrated model shows that correcting the externality
+                            raises housing consumption by 2.6% while reducing goods consumption and output by 1.2%,
+                            emphasizing the trade-offs between migration-driven economic gains and the cost of higher
+                            housing prices.
+                        </p>
+                    </div>
+                </div>
             </div>
         </article>
 
@@ -215,11 +288,51 @@
         <p>
             Universidad del Pacífico · Lima, Peru
             <span class="sep">·</span>
-            <a href="mailto:jm.pawelczak@up.edu.pe">jm.pawelczak@up.edu.pe</a>
+            <a href="mailto:jm.pawelczak@up.edu.pe">jm.pawelczak@<wbr>up.edu.pe</a>
         </p>
     </footer>
 
 </main>
+
+<script>
+/* Abstract toggles: each "Abstract" button opens the abstract of its own paper. */
+(function () {
+    var papers = document.querySelectorAll('.paper');
+    for (var i = 0; i < papers.length; i++) {
+        var btn = papers[i].querySelector('.abs-toggle');
+        var panel = papers[i].querySelector('.paper-abstract');
+        var title = papers[i].querySelector('.paper-title');
+
+        /* screen readers: say which paper each Paper / Code / Abstract button belongs to */
+        if (title) {
+            if (!title.id) title.id = 'title-' + (i + 1);
+            var pills = papers[i].querySelectorAll('.paper-btn');
+            for (var j = 0; j < pills.length; j++) pills[j].setAttribute('aria-describedby', title.id);
+        }
+
+        if (!panel) {                       /* paper without an abstract: no button */
+            if (btn) btn.parentNode.removeChild(btn);
+            continue;
+        }
+        if (!btn) {                         /* abstract without a button: keep it visible */
+            panel.classList.add('is-open');
+            continue;
+        }
+        panel.id = 'abstract-' + (i + 1);
+        btn.setAttribute('aria-controls', panel.id);
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', toggleAbstract);
+    }
+    /* lets iOS Safari show the :active (pressed) style on taps */
+    document.addEventListener('touchstart', function () {}, { passive: true });
+    function toggleAbstract() {
+        var panel = document.getElementById(this.getAttribute('aria-controls'));
+        var open = this.getAttribute('aria-expanded') !== 'true';
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) { panel.classList.add('is-open'); } else { panel.classList.remove('is-open'); }
+    }
+})();
+</script>
 
 </body>
 </html>

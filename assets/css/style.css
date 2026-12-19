@@ -4,21 +4,32 @@
     --surface:     #fdfbf7;      /* slightly lighter card surface */
     --ink:         #1a1a1a;
     --ink-soft:    #4a4a4a;
-    --muted:       #7a7368;
+    --muted:       #6f685d;      /* warm grey, 5:1 contrast on --bg */
     --rule:        #e4ddd0;
     --accent:      #6b2a2e;      /* muted burgundy */
     --accent-hover:#8f3a3f;
+    --accent-tint: rgba(107, 42, 46, 0.07);
 
     --serif:       "EB Garamond", "Iowan Old Style", "Apple Garamond", Georgia, serif;
     --sans:        "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 
     --maxw:        1020px;
+    --thumb:       330px;        /* paper figure width on desktop */
+    --ease:        cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+html {
+    -webkit-text-size-adjust: 100%;   /* no font inflation on iOS rotation */
+    text-size-adjust: 100%;
+}
 html, body { margin: 0; padding: 0; }
 img { max-width: 100%; height: auto; display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
 
 /* ---------- base ---------- */
 body {
@@ -37,9 +48,14 @@ a {
     border-bottom: 1px solid rgba(107, 42, 46, 0.25);
     transition: color 0.15s ease, border-color 0.15s ease;
 }
-a:hover {
-    color: var(--accent-hover);
-    border-bottom-color: var(--accent-hover);
+/* hover colours live in the (hover: hover) block further down,
+   so a tapped link on a phone does not stay recoloured */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
 }
 
 .sep {
@@ -52,16 +68,16 @@ a:hover {
 .page {
     max-width: var(--maxw);
     margin: 0 auto;
-    padding: 72px 32px 96px;
+    padding: 48px 32px 88px;
 }
 
 /* ---------- hero ---------- */
 .hero {
     display: grid;
-    grid-template-columns: 1fr 230px;
+    grid-template-columns: minmax(0, 1fr) 230px;
     gap: 56px;
     align-items: start;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
 }
 
 .hero-text .name {
@@ -83,15 +99,11 @@ a:hover {
 .contact {
     font-size: 15px;
     color: var(--muted);
-    margin: 0 0 28px 0;
+    margin: 0 0 24px 0;
 }
 .contact a {
     color: var(--ink-soft);
     border-bottom-color: rgba(74, 74, 74, 0.3);
-}
-.contact a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
 }
 
 .nav {
@@ -109,12 +121,14 @@ a:hover {
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.nav-btn:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
+.nav-btn:active {
+    background: #efe9df;          /* pressed feedback on touch screens */
+}
+.nav-btn:focus-visible {
+    border-radius: 999px;
 }
 
 .hero-photo {
@@ -139,11 +153,21 @@ a:hover {
     letter-spacing: 0.01em;
 }
 
+.research {
+    scroll-margin-top: 16px;
+}
+.research .section-heading {
+    line-height: 1.2;
+    margin: 0;
+    padding-bottom: 10px;
+}
+
 .paper {
     display: grid;
-    grid-template-columns: 330px 1fr;
+    grid-template-columns: var(--thumb) minmax(0, 1fr);
     gap: 36px;
-    padding: 32px 0;
+    align-items: start;
+    padding: 24px 0;
     border-bottom: 1px solid var(--rule);
 }
 .paper:last-child {
@@ -161,10 +185,6 @@ a:hover {
     display: block;
     border: none;
 }
-.paper-thumb a:hover img {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(26, 26, 26, 0.08);
-}
 
 .paper-title {
     font-family: var(--serif);
@@ -177,9 +197,6 @@ a:hover {
 .paper-title a {
     color: var(--ink);
     border-bottom: none;
-}
-.paper-title a:hover {
-    color: var(--accent);
 }
 
 .paper-subtitle {
@@ -196,38 +213,135 @@ a:hover {
     font-size: 15px;
     color: var(--muted);
     font-style: italic;
-    margin: 0 0 10px 0;
+    margin: 0;
 }
 .paper-authors a {
     color: var(--muted);
-    border-bottom-color: rgba(122, 115, 104, 0.4);
+    border-bottom-color: rgba(111, 104, 93, 0.4);
     font-style: italic;
-}
-.paper-authors a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    white-space: nowrap;         /* keep each coauthor's name on one line */
 }
 
+/* Paper / Code / Abstract buttons */
 .paper-links {
-    font-size: 14px;
-    margin: 0 0 14px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 0 0;
+}
+.paper-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 6px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.paper-btn:focus-visible {
+    border-radius: 999px;
 }
 
-.paper-abstract {
+/* chevron on the Abstract button */
+.abs-toggle::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.25s var(--ease);
+}
+.abs-toggle[aria-expanded="true"] {
+    background: var(--accent-tint);
+    border-color: rgba(107, 42, 46, 0.35);
+}
+.abs-toggle[aria-expanded="true"]::after {
+    transform: translateY(1px) rotate(-135deg);
+}
+/* pressed feedback on touch screens; after the expanded style so it also shows
+   when closing an abstract, and before the hover block so desktop hover wins */
+.paper-btn:active {
+    background: rgba(107, 42, 46, 0.14);
+}
+
+/* Abstract: shown by default; collapsed behind its button once JS runs */
+.paper-abstract p {
+    margin: 16px 0 2px 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--rule);
     font-size: 15.5px;
     line-height: 1.65;
     color: var(--ink-soft);
-    margin: 0;
 }
-.abs-label {
-    font-weight: 600;
-    color: var(--ink);
-    font-style: italic;
+.no-js .abs-toggle {
+    display: none;
+}
+.js .paper-abstract {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s var(--ease), visibility 0s linear 0.3s;
+}
+.js .paper-abstract.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.3s var(--ease), visibility 0s linear 0s;
+}
+.abs-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* hover effects only where a real pointer can hover (no sticky taps on phones) */
+@media (hover: hover) and (pointer: fine) {
+    a:hover {
+        color: var(--accent-hover);
+        border-bottom-color: var(--accent-hover);
+    }
+    .contact a:hover,
+    .paper-authors a:hover,
+    .footer a:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+    }
+    .paper-title a:hover {
+        color: var(--accent);
+    }
+    .nav-btn:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+    }
+    .paper-btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+    }
+    .paper-thumb a:hover img {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(26, 26, 26, 0.08);
+    }
 }
 
 /* ---------- footer ---------- */
 .footer {
-    margin-top: 80px;
+    margin-top: 64px;
     padding-top: 24px;
     border-top: 1px solid var(--rule);
     color: var(--muted);
@@ -236,21 +350,27 @@ a:hover {
 }
 .footer a {
     color: var(--muted);
-    border-bottom-color: rgba(122, 115, 104, 0.4);
-}
-.footer a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    border-bottom-color: rgba(111, 104, 93, 0.4);
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 960px) {
+    :root {
+        --thumb: 260px;
+    }
+    .paper {
+        gap: 28px;
+    }
+}
+
 @media (max-width: 720px) {
     .page {
-        padding: 48px 22px 72px;
+        padding: 36px 20px 64px;
     }
     .hero {
-        grid-template-columns: 1fr;
-        gap: 28px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        margin-bottom: 32px;
     }
     .hero-photo {
         width: 140px;
@@ -262,15 +382,87 @@ a:hover {
     }
     .hero-text .name {
         font-size: 34px;
+        margin-bottom: 14px;
     }
-    .paper {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    .bio {
+        font-size: 16px;
     }
-    .paper-thumb {
-        max-width: 420px;
+    .contact {
+        margin-bottom: 20px;
+    }
+    .nav-btn {
+        padding: 8px 16px;
     }
     .section-heading {
         font-size: 24px;
     }
+    .paper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 26px 0;
+    }
+    .paper-thumb {
+        max-width: 420px;
+    }
+    .paper-title {
+        font-size: 20px;
+    }
+    .paper-abstract p {
+        font-size: 15px;
+        padding-left: 12px;
+    }
+    .footer .sep {
+        display: none;
+    }
+    .footer a {
+        display: table;              /* email on its own centred line, no dangling "·" */
+        margin: 2px auto 0;
+    }
+}
+
+/* phones zoomed to 200%: let long coauthor names wrap instead of scrolling sideways */
+@media (max-width: 239px) {
+    .paper-authors a {
+        white-space: normal;
+    }
+}
+
+/* bigger tap targets on touch screens (44px: Apple / Android guidance) */
+@media (pointer: coarse) {
+    .paper-links {
+        gap: 10px;
+    }
+    .paper-btn {
+        min-height: 44px;
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+    .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+/* ---------- motion & print ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    body { background: #fff; }
+    .nav, .abs-toggle { display: none; }
+    .js .paper-abstract {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        transition: none;
+    }
+    /* keep headings with what follows, but let long papers flow across pages */
+    .section-heading { break-after: avoid; }
+    .paper-thumb, .paper-title, .paper-links { break-inside: avoid; }
+    .paper-title, .paper-subtitle, .paper-authors { break-after: avoid; }
 }

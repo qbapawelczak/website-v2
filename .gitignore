@@ -17,3 +17,10 @@ node_modules/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# local backups and scratch files (never published)
+*_old.*
+# stray LaTeX build output named "#": Netlify refuses to deploy file names containing "#"
+cv/#*
+.Rhistory
+.claude/
